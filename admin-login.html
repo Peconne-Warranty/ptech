@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login - P-Tech Warranty</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Login Container */
+    .login-box {
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 30px 25px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .login-box h2 {
+      color: #7e22ce;
+      margin-bottom: 25px;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn-login {
+      width: 100%;
+      background-color: #7e22ce;
+      color: #fff;
+      padding: 10px 0;
+      border: none;
+      border-radius: 8px;
+    }
+    .btn-login:hover { background-color: #db2777; }
+    .error-msg { color: #ef4444; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+  <h2>Admin Login</h2>
+  <form id="adminLoginForm">
+    <input type="email" id="email" placeholder="Admin Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button type="submit" class="btn-login">Login</button>
+    <p id="errorMsg" class="error-msg"></p>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyBFynS9-iYS7GxTeCzq-QPi9HRJr4qIRzY",
+    authDomain: "ptech-warranty-website.firebaseapp.com",
+    projectId: "ptech-warranty-website"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById("adminLoginForm");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const errorMsg = document.getElementById("errorMsg");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        // ✅ Login successful → redirect to admin page
+        window.location.href = "admin.html";
+      })
+      .catch((error) => {
+        console.error(error);
+        errorMsg.textContent = "❌ Invalid email or password.";
+      });
+  });
+</script>
+
+</body>
+</html>

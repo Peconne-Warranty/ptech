@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>P-Tech Phone Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">
+      <img src="images/logo/logo.png" alt="P-Tech Warranty">
+    </div>
+
+    <div class="marquee-container">
+      <div class="marquee">
+        <span class="rainbow-text">✨ Beyond Repairs... ✨</span>
+        <span class="fixed-red"> | Trusted Warranty Solutions | </span>
+        <span class="fixed-green">Reliable</span>
+        <span class="fixed-yellow"> | Fast</span>
+        <span class="fixed-blue"> | Trusted</span>
+        <span class="fixed-pink"> | Affordable</span>
+      </div>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html">Home</a>
+    <a href="warranty.html">Warranty Plan</a>
+    <a href="claim.html">Claim</a>
+    <a href="partners.html">Shop Partners</a>
+    <a href="check.html">Warranty Checker</a>
+    <a href="admin.html" id="admin-link" style="display:none;">Admin</a>
+    <a href="services.html">Services</a>
+    <a href="phone-store.html">Phone Store</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+
+    <div class="search-container">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search phones or specs..."
+        autocomplete="off"
+        aria-label="Search phones or specs"
+      />
+      <button id="searchBtn" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <button id="clearBtn" style="display:none;" aria-label="Clear search">
+        &times;
+      </button>
+    </div>
+    
+    <section class="brand-filter" id="brandFilter"></section>
+    
+    <section class="phone-grid" id="phoneGrid"></section>
+    
+    <!-- Modal for phone details -->
+    <div
+      class="phone-details"
+      id="phoneDetails"
+      tabindex="-1"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailName"
+    >
+      <div class="details-container">
+        <button class="close-btn" id="closeDetails" aria-label="Close details">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="details-content">
+          <h2 id="detailName"></h2>
+          <div class="detail-image">
+           
+          </div>
+          <div class="specs-list" id="specsList"></div>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module" src="auth-navbar.js"></script>
+
+    <script src="phone-script.js"></script>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+  
+      <!-- Column 1 -->
+      <div class="footer-column">
+        <h3>P-Tech Warranty</h3>
+        <p>Professional smartphone repair and warranty services in Mukuyu, Murang'a. We provide reliable, affordable warranty plans for students and professionals.</p><br>
+        <p><i class="fas fa-map-marker-alt"></i> Mukuyu, Murang'a, Kenya</p>
+        <p><i class="fas fa-phone-alt"></i> +254 704 718140 / +254 787 971161</p>
+        <p><i class="fas fa-envelope"></i> peconne254@gmail.com</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="warranty.html">Warranty Plans</a></li>
+          <li><a href="claim.html">Submit Claim</a></li>
+          <li><a href="check.html">Check Warranty</a></li>
+          <li><a href="services.html">Our Services</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="reviews.html">Customer Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+  
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-socials">
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/254704718140" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p class="copyright-text">&copy; 2025 P-Tech Warranty. All Rights Reserved.</p>
+    </div>       
+  </footer>
+</body>
+</html>

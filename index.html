@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-Tech Warranty</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"/>
+    <!-- Bootstrap example -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+  <div class="header-top">
+    <div class="logo">
+      <img src="images/logo/logo.png" alt="P-Tech Warranty">
+    </div>
+
+    <div class="marquee-container">
+      <div class="marquee">
+        <span class="rainbow-text">✨ Beyond Repairs... ✨</span>
+        <span class="fixed-red"> | Trusted Warranty Solutions | </span>
+        <span class="fixed-green">Reliable</span>
+        <span class="fixed-yellow"> | Fast</span>
+        <span class="fixed-blue"> | Trusted</span>
+        <span class="fixed-pink"> | Affordable</span>
+      </div>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html">Home</a>
+    <a href="warranty.html">Warranty Plan</a>
+    <a href="claim.html">Claim</a>
+    <a href="partners.html">Shop Partners</a>
+    <a href="check.html">Warranty Checker</a>
+    <a href="admin.html" id="admin-link" style="display:none;">Admin</a>
+    <a href="services.html">Services</a>
+    <a href="phone-store.html">Phone Store</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+
+</header>
+
+
+<script type="module" src="auth-navbar.js"></script>
+
+<!-- ✅ Gallery Section -->
+<section class="gallery-section">
+  <div class="gallery-wrapper">
+    <div class="gallery-track">
+      <div class="gallery">
+        <img src="images/gallery/1.jpg" alt="Gallery 1" loading="lazy">
+        <img src="images/gallery/2.jpg" alt="Gallery 2" loading="lazy">
+        <img src="images/gallery/3.jpg" alt="Gallery 3" loading="lazy">
+        <img src="images/gallery/4.jpg" alt="Gallery 4" loading="lazy">
+        <img src="images/gallery/5.jpg" alt="Gallery 5" loading="lazy">
+        <img src="images/gallery/6.jpg" alt="Gallery 6" loading="lazy">
+        <img src="images/gallery/7.jpg" alt="Gallery 7" loading="lazy">
+        <img src="images/gallery/8.jpg" alt="Gallery 8" loading="lazy">
+        <img src="images/gallery/9.jpg" alt="Gallery 9" loading="lazy">
+        <img src="images/gallery/10.jpg" alt="Gallery 10" loading="lazy">
+        <img src="images/gallery/11.jpg" alt="Gallery 11" loading="lazy">
+      </div>
+    </div>
+    <!-- Gradient Overlay -->
+    <div class="overlay left"></div>
+    <div class="overlay right"></div>
+  </div>
+</section>
+
+
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-container-home">
+
+    <!-- Left Hero Text -->
+    <div class="hero-text-home">
+      <h1>
+        Your Device’s <br>
+        <span class="highlight">Best Friend</span> <br>
+        Is Here 🛠️
+      </h1>
+
+      <p>
+        Protect your smartphone with <strong>P-Tech Warranty</strong> – fast, reliable, and affordable repair solutions for students and professionals in Murang’a.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="warranty.html" class="btn first-btn">
+          <i class="fas fa-shield-alt"></i> Get Your Warranty
+        </a>
+        <a href="check.html" class="btn second-btn">
+          <i class="fas fa-search"></i> Check Status
+        </a>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <span><i class="fas fa-check-circle"></i> 100% Reliable</span>
+        <span><i class="fas fa-bolt"></i> Fast Service</span>
+        <span><i class="fas fa-heart"></i> Loved by Customers</span>
+      </div>
+    </div>
+
+    <!-- Right Hero Image with Before/After Slider -->
+    <div class="hero-image">
+      <div class="img-compare-container">
+        <img src="images/replaced.jpg" alt="Replaced Screen" class="img-compare after">
+        <img src="images/cracked.jpg" alt="Cracked Screen" class="img-compare before">
+        <div class="slider-line" id="slider-line"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+  
+    
+  <!-- Highlights -->
+  <section class="highlight-section fade-in">
+    <h2>What's Included in Your Warranty</h2>
+    <p class="section-subtext">
+      Our comprehensive warranty plans cover the most common smartphone issues, ensuring you're never left without your device.
+    </p>
+  
+    <div class="highlight-container">
+      <div class="highlight-card" style="background-image: url('images/replacement.png');">
+  <i class="fas fa-mobile-alt highlight-icon"></i>
+  <h3>Free Screen Replacement</h3>
+  <p>Complete screen replacement coverage for all warranty members</p>
+</div>
+
+<div class="highlight-card" style="background-image: url('images/battery.jpg');">
+  <i class="fas fa-battery-three-quarters highlight-icon"></i>
+  <h3>Free Battery Replacement</h3>
+  <p>Battery health monitoring and free replacement when needed</p>
+</div>
+
+<div class="highlight-card" style="background-image: url('images/charging.jpg');">
+  <i class="fas fa-charging-station highlight-icon"></i>
+  <h3>Free Charging System Repairs</h3>
+  <p>Charging port and cable issues covered under warranty</p>
+</div>
+    </div>
+  </section>
+  
+<!-- Enhanced Stats Section -->
+ <!-- ✅ Trust Stats (no zero placeholders) -->
+<section class="cta-section fade-in">
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-smile-beam"></i></div>
+      <p class="stat-text">Join 100+ Happy Customers</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-tools"></i></div>
+      <p class="stat-text">Over 1,000 Devices Repaired</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-clock"></i></div>
+      <p class="stat-text">Average 24 hr Turnaround</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-star"></i></div>
+      <p class="stat-text">99% Customer Satisfaction</p>
+    </div>
+
+  </div>
+</section>
+
+ 
+<section class="brands-section">
+  <h2>We Repair These Brands including M-Kopa Smartphones</h2>
+  <div class="brand-logos">
+    <img src="images/logo/samsung.png" alt="Samsung">
+    <img src="images/logo/oppo.png" alt="Oppo">
+    <img src="images/logo/infinix.png" alt="Infinix">
+    <img src="images/logo/itel.png" alt="Itel">
+    <img src="images/logo/apple.png" alt="iPhone">
+    <img src="images/logo/tecno.png" alt="Tecno">
+    <img src="images/logo/huawei.png" alt="Huawei">
+    <img src="images/logo/redmi.png" alt="Redmi">
+  </div>
+</section>
+
+  
+  <!-- Testimonials -->
+  <section class="testimonial-section fade-in">
+    <div class="cta-container">
+      <h2>Ready to Protect Your Device?</h2>
+      <p>Join hundreds of satisfied customers who trust <strong>P-Tech Warranty</strong> for their smartphone protection needs.</p>
+      <div class="hero-buttons">
+        <a href="warranty.html" class="btn first-btn">View Warranty Plans</a>
+        <a href="contact.html" class="btn second-btn">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-container">
+  
+      <!-- Column 1 -->
+      <div class="footer-column">
+        <h3>P-Tech Warranty</h3>
+        <p>Professional smartphone repair and warranty services in Mukuyu, Murang'a. We provide reliable, affordable warranty plans for students and professionals.</p><br>
+        <p><i class="fas fa-map-marker-alt"></i> Mukuyu, Murang'a, Kenya</p>
+        <p><i class="fas fa-phone-alt"></i> +254 704 718140 / +254 787 971161</p>
+        <p><i class="fas fa-envelope"></i> peconne254@gmail.com</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="warranty.html">Warranty Plans</a></li>
+          <li><a href="claim.html">Submit Claim</a></li>
+          <li><a href="check.html">Check Warranty</a></li>
+          <li><a href="services.html">Our Services</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="reviews.html">Customer Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+  
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-socials">
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/254704718140" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p class="copyright-text">&copy; 2025 P-Tech Warranty. All Rights Reserved.</p>
+    </div>       
+  </footer>
+  
+  <!-- Floating Search Button -->
+  <button id="openSearchBtn" class="floating-search">🔍</button>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="search-modal">
+    <div class="search-content">
+      <input type="text" id="searchInput" placeholder="Search P-Tech..." />
+      <button id="closeSearchBtn" class="close-search">✖</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+<!-- 🌈 Accessibility Menu -->
+<div id="accessibility-menu" aria-hidden="false">
+  <!-- ♿ Floating Accessibility Button -->
+  <button
+    id="accessibility-icon"
+    aria-label="Accessibility menu"
+    title="Accessibility (Ctrl+U)"
+    aria-expanded="false"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2
+           M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4
+           M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12
+           A1.5,1.5 0 0,1 12,10.5
+           M7.5,10.5A1.5,1.5 0 0,1 9,12A1.5,1.5 0 0,1 7.5,13.5
+           A1.5,1.5 0 0,1 6,12A1.5,1.5 0 0,1 7.5,10.5
+           M16.5,10.5A1.5,1.5 0 0,1 18,12A1.5,1.5 0 0,1 16.5,13.5
+           A1.5,1.5 0 0,1 15,12A1.5,1.5 0 0,1 16.5,10.5Z"
+      />
+    </svg>
+  </button>
+
+  <!-- 🌙 Floating Dark Mode Toggle -->
+  <button id="dark-mode-toggle" aria-label="Toggle dark mode" title="Dark Mode">
+    🌙
+  </button>
+
+  <!-- 📋 Accessibility Panel -->
+  <div
+    id="accessibility-panel"
+    role="dialog"
+    aria-label="Accessibility Menu"
+    aria-hidden="true"
+    aria-modal="true"
+  >
+    <!-- Header -->
+    <header class="panel-header">
+      <div class="title">Accessibility Menu <small>(CTRL+U)</small></div>
+      <div class="header-controls">
+        <button
+          id="how-it-works"
+          title="How it works"
+          aria-label="Learn how to use accessibility features"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+          </svg>
+        </button>
+        <button
+          id="close-panel"
+          title="Close panel"
+          aria-label="Close accessibility menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12
+                 L5,17.59L6.41,19L12,13.41L17.59,19
+                 L19,17.59L13.41,12L19,6.41Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+   <!-- Accessibility Options Grid -->
+    <div class="grid">
+      <button data-action="contrast" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12,2A10,10 0 1,0 22,12A10,10 0 0,0 12,2Z" />
+        </svg>
+        <span class="btn-text">High Contrast</span>
+      </button>
+
+      <button data-action="highlight-links" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M4.929 4.929a6 6 0 0 1 8.485 0l1.414 1.414-1.414 1.414-1.414-1.414
+               a4 4 0 0 0-5.657 5.657l1.414 1.414-1.414 1.414-1.414-1.414
+               a6 6 0 0 1 0-8.485Zm14.142 14.142a6 6 0 0 1-8.485 0l-1.414-1.414
+               1.414-1.414 1.414 1.414a4 4 0 0 0 5.657-5.657l-1.414-1.414
+               1.414-1.414 1.414 1.414a6 6 0 0 1 0 8.485Z"
+          />
+        </svg>
+        <span class="btn-text">Highlight Links</span>
+      </button>
+
+      <button data-action="bigger-text" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h16v2H13v14h-2V6H4z" />
+        </svg>
+        <span class="btn-text">Text Size 100%</span>
+      </button>
+
+      <button data-action="text-spacing" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 3h18v2H3zM3 19h18v2H3zM7 9h10v6H7z" />
+        </svg>
+        <span class="btn-text">Text Spacing</span>
+      </button>
+
+      <button data-action="pause-animations" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 4h5v16H6zm7 0h5v16h-5z" />
+        </svg>
+        <span class="btn-text">Pause Animations</span>
+      </button>
+
+      <button data-action="hide-images" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="m2 5.27 1.28-1.28 18 18-1.27 1.27-2-2A9.91 9.91 0 0 1 12 22
+               a10 10 0 0 1-10-10c0-2.42.86-4.64 2.27-6.36zM12 2
+               a9.99 9.99 0 0 1 9.73 8H19a7.99 7.99 0 0 0-7-6.93z"
+          />
+        </svg>
+        <span class="btn-text">Hide Images</span>
+      </button>
+
+      <button data-action="dyslexia" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h3v16H4zm13 0h3v16h-3zM9 8h6v8H9z" />
+        </svg>
+        <span class="btn-text">Dyslexia Friendly</span>
+      </button>
+
+      <button data-action="cursor" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="m3 2 18 10-18 10z" />
+        </svg>
+        <span class="btn-text">Large Cursor</span>
+      </button>
+
+      <button data-action="tooltips" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="2" />
+          <path d="M11 11h2v6h-2zM11 7h2v2h-2z" />
+        </svg>
+        <span class="btn-text">Show Tooltips</span>
+      </button>
+
+      <button data-action="line-height" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M7 4l3 3H8v10h2l-3 3-3-3h2V7H4zm10 0-3 3h2v10h-2l3 3
+               3-3h-2V7h2z"
+          />
+        </svg>
+        <span class="btn-text">Line Height 1.4</span>
+      </button>
+
+      <button data-action="text-align" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 4h18v2H3zm0 4h14v2H3zm0 4h18v2H3zm0 4h14v2H3z" />
+        </svg>
+        <span class="btn-text">Align Left</span>
+      </button>
+
+      <button data-action="saturation" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2c4.4 4.4 7 7.5 7 11a7 7 0 0 1-14 0c0-3.5 2.6-6.6 7-11z" />
+        </svg>
+        <span class="btn-text">Saturation 1</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="panel-footer">
+      <button class="reset-btn" id="reset-a11y">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          style="margin-right: 8px"
+        >
+          <path
+            d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20
+               C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18
+               12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6
+               C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"
+          />
+        </svg>
+        Reset All Settings
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 🌫️ Overlay -->
+<div id="a11y-overlay"></div>
+
+  
+  <script type="module" src="auth-navbar.js"></script>
+
+  <script>
+// Navbar toggle for mobile
+// Select elements
+const navbar = document.getElementById('navbar');
+const hamburger = document.querySelector('.hamburger');
+
+// Toggle menu on hamburger click
+hamburger.addEventListener('click', () => {
+  navbar.classList.toggle('active');      
+  hamburger.classList.toggle('active');    
+  document.body.classList.toggle('no-scroll'); 
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (event) => {
+  const isClickInsideNavbar = navbar.contains(event.target);
+  const isClickOnHamburger = hamburger.contains(event.target);
+
+  if (!isClickInsideNavbar && !isClickOnHamburger && navbar.classList.contains('active')) {
+    navbar.classList.remove('active');
+    hamburger.classList.remove('active');
+    document.body.classList.remove('no-scroll');
+  }
+});
+
+// Optional: close menu when clicking a link
+navbar.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (navbar.classList.contains('active')) {
+      navbar.classList.remove('active');
+      hamburger.classList.remove('active');
+      document.body.classList.remove('no-scroll');
+    }
+  });
+});
+
+    // Floating Search Button Logic
+    const pages = [
+    { title: "Home", url: "index.html" },
+    { title: "Warranty Plan", url: "warranty.html" },
+    { title: "Register Warranty", url: "register.html" },
+    { title: "Submit Claim", url: "claim.html" },
+    { title: "Warranty Checker", url: "check.html" },
+    { title: "Services", url: "services.html" },
+    { title: "Customer Reviews", url: "reviews.html" },
+    { title: "Contact Us", url: "contact.html" }
+  ];
+
+  const openSearchBtn = document.getElementById("openSearchBtn");
+  const searchModal = document.getElementById("searchModal");
+  const closeSearchBtn = document.getElementById("closeSearchBtn");
+  const searchInput = document.getElementById("searchInput");
+  const searchResults = document.getElementById("searchResults");
+
+  openSearchBtn.onclick = () => {
+    searchModal.classList.add("active");
+    searchInput.focus();
+  };
+
+  closeSearchBtn.onclick = () => {
+    searchModal.classList.remove("active");
+    searchInput.value = "";
+    searchResults.innerHTML = "";
+  };
+
+  window.onclick = (e) => {
+    if (e.target === searchModal) {
+      closeSearchBtn.click();
+    }
+  };
+
+  searchInput.oninput = function () {
+    const query = this.value.toLowerCase();
+    searchResults.innerHTML = "";
+
+    if (!query) return;
+
+    const matches = pages.filter(page =>
+      page.title.toLowerCase().includes(query)
+    );
+
+    if (matches.length === 0) {
+      searchResults.innerHTML = "<p>No results found.</p>";
+    } else {
+      matches.forEach(page => {
+        const div = document.createElement("div");
+        div.className = "search-result-item";
+        div.textContent = page.title;
+        div.onclick = () => window.location.href = page.url;
+        searchResults.appendChild(div);
+      });
+    }
+  };
+    // Fade-in animation on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+  
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.2,
+    });
+  
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    const container = document.querySelector('.img-compare-container');
+const beforeImg = container.querySelector('.before');
+const slider = document.getElementById('slider-line');
+const beforeText = document.querySelector('.before-text');
+const afterText = document.querySelector('.after-text');
+
+let isDragging = false;
+
+// Set the slider to the center initially
+slider.style.left = '50%';
+
+// Function to handle dragging logic
+const handleDrag = (e) => {
+  const rect = container.getBoundingClientRect();
+  let offsetX;
+
+  // Check if it's a touch event or mouse event
+  if (e.type.startsWith('touch')) {
+    offsetX = e.touches[0].clientX - rect.left;
+  } else {
+    offsetX = e.clientX - rect.left;
+  }
+
+  const percentage = (offsetX / rect.width) * 100;
+
+  // Prevent the slider from going out of bounds
+  if (percentage >= 0 && percentage <= 100) {
+    beforeImg.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+    slider.style.left = `${percentage}%`;
+
+    // Change text based on slider position
+    if (percentage < 50) {
+      beforeText.style.opacity = 1;
+      afterText.style.opacity = 0;
+    } else {
+      beforeText.style.opacity = 0;
+      afterText.style.opacity = 1;
+    }
+  }
+};
+
+// When mouse or touch starts dragging
+slider.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  document.body.style.userSelect = 'none'; 
+});
+
+slider.addEventListener('touchstart', (e) => {
+  e.preventDefault();  
+  isDragging = true;
+  document.body.style.userSelect = 'none'; 
+});
+
+// When mouse moves or touch moves, update the slider position if dragging
+container.addEventListener('mousemove', (e) => {
+  if (isDragging) {
+    handleDrag(e);
+  }
+});
+
+container.addEventListener('touchmove', (e) => {
+  if (isDragging) {
+    handleDrag(e);
+  }
+});
+
+// When mouse or touch ends, stop dragging
+document.addEventListener('mouseup', () => {
+  isDragging = false;
+  document.body.style.userSelect = ''; 
+});
+
+document.addEventListener('touchend', () => {
+  isDragging = false;
+  document.body.style.userSelect = ''; 
+});
+
+/* 🌈 Accessibility Widget + Dark Mode (2025) */
+(() => {
+  const storeKey = 'a11y-widget-settings-v3';
+  const darkModeKey = 'dark-mode-enabled';
+  const menu = document.getElementById('accessibility-menu');
+  const icon = document.getElementById('accessibility-icon');
+  const panel = document.getElementById('accessibility-panel');
+  const closeBtn = document.getElementById('close-panel');
+  const resetBtn = document.querySelector('.reset-btn') || document.getElementById('reset-a11y');
+  const grid = panel.querySelector('.grid');
+
+  /* 🌙 Dark mode button */
+  let darkBtn = document.getElementById('dark-mode-toggle');
+  if (!darkBtn) {
+    darkBtn = document.createElement('button');
+    darkBtn.id = 'dark-mode-toggle';
+    darkBtn.innerHTML = '🌙';
+    menu.appendChild(darkBtn);
+  }
+
+  const defaults = {
+    contrast: false,
+    highlightLinks: false,
+    biggerText: 1,
+    textSpacing: false,
+    pauseAnimations: false,
+    hideImages: false,
+    dyslexia: false,
+    cursor: false,
+    tooltips: false,
+    lineHeight: 1.4,
+    textAlign: 'left',
+    saturation: 1
+  };
+
+  let settings = Object.assign({}, defaults, JSON.parse(localStorage.getItem(storeKey) || '{}'));
+  let cursorEl = null;
+  let darkMode = JSON.parse(localStorage.getItem(darkModeKey) || 'false');
+
+  /* ---------- Helpers ---------- */
+  const save = () => localStorage.setItem(storeKey, JSON.stringify(settings));
+  const saveDark = () => localStorage.setItem(darkModeKey, JSON.stringify(darkMode));
+
+  const showNotification = (message, duration = 1500) => {
+    const el = document.createElement('div');
+    el.className = 'a11y-toast';
+    el.textContent = message;
+    Object.assign(el.style, {
+      position: 'fixed', top: '20px', left: '50%', transform: 'translateX(-50%)',
+      background: darkMode ? '#facc15' : '#2563eb',
+      color: darkMode ? '#111' : '#fff',
+      padding: '10px 18px',
+      borderRadius: '8px', zIndex: 999999, fontWeight: '600'
+    });
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration);
+  };
+
+  /* ---------- Panel Toggle ---------- */
+  const togglePanel = (show) => {
+    const isHidden = panel.getAttribute('aria-hidden') === 'true' || panel.style.display === 'none';
+    const finalShow = show !== undefined ? show : isHidden;
+    panel.setAttribute('aria-hidden', !finalShow);
+    icon.setAttribute('aria-expanded', finalShow);
+    panel.classList.toggle('active', finalShow);
+    panel.style.display = finalShow ? 'block' : 'none';
+  };
+
+  /* ---------- Cursor Feature ---------- */
+  const toggleCursor = (enable) => {
+    if (enable && !cursorEl) {
+      cursorEl = document.createElement('div');
+      cursorEl.className = 'a11y-cursor';
+      Object.assign(cursorEl.style, {
+        width: '32px', height: '32px', borderRadius: '50%',
+        border: '3px solid #fff', position: 'fixed', pointerEvents: 'none',
+        zIndex: 9999999, transform: 'translate(-50%, -50%)'
+      });
+      document.body.appendChild(cursorEl);
+      document.addEventListener('mousemove', e => {
+        cursorEl.style.left = e.clientX + 'px';
+        cursorEl.style.top = e.clientY + 'px';
+      });
+    } else if (!enable && cursorEl) {
+      cursorEl.remove();
+      cursorEl = null;
+    }
+  };
+
+  /* ---------- Apply Settings ---------- */
+  function applySettings() {
+    const html = document.documentElement;
+    html.classList.toggle('a11y-contrast', settings.contrast);
+    html.classList.toggle('a11y-highlight-links', settings.highlightLinks);
+    html.classList.toggle('a11y-text-spacing', settings.textSpacing);
+    html.classList.toggle('a11y-hide-images', settings.hideImages);
+    html.classList.toggle('a11y-dyslexia', settings.dyslexia);
+    html.classList.toggle('a11y-pause-animations', settings.pauseAnimations);
+
+    html.style.setProperty('--a11y-font-scale', settings.biggerText);
+    html.style.setProperty('--a11y-line-height', settings.lineHeight);
+    html.style.setProperty('--a11y-saturation', settings.saturation);
+
+    toggleCursor(settings.cursor);
+    markActiveButtons();
+  }
+
+  /* ---------- Dark Mode ---------- */
+  function applyDarkMode() {
+    const html = document.documentElement;
+    html.classList.toggle('dark-mode', darkMode);
+    darkBtn.innerHTML = darkMode ? '☀️' : '🌙';
+    darkBtn.setAttribute('data-tooltip', darkMode ? 'Light Mode' : 'Dark Mode');
+  }
+
+  function toggleDarkMode() {
+    darkMode = !darkMode;
+    saveDark();
+    applyDarkMode();
+    showNotification(darkMode ? 'Dark Mode Enabled 🌙' : 'Light Mode Enabled ☀️');
+  }
+
+  /* ---------- Toggle Features ---------- */
+  function toggleFeature(feature) {
+    switch (feature) {
+      case 'contrast': settings.contrast = !settings.contrast; break;
+      case 'highlight-links': settings.highlightLinks = !settings.highlightLinks; break;
+      case 'bigger-text':
+        settings.biggerText += 0.1;
+        if (settings.biggerText > 1.6) settings.biggerText = 1;
+        break;
+      case 'text-spacing': settings.textSpacing = !settings.textSpacing; break;
+      case 'pause-animations': settings.pauseAnimations = !settings.pauseAnimations; break;
+      case 'hide-images': settings.hideImages = !settings.hideImages; break;
+      case 'dyslexia': settings.dyslexia = !settings.dyslexia; break;
+      case 'cursor': settings.cursor = !settings.cursor; break;
+      case 'tooltips': settings.tooltips = !settings.tooltips; break;
+      case 'line-height':
+        settings.lineHeight += 0.1;
+        if (settings.lineHeight > 2.0) settings.lineHeight = 1.4;
+        break;
+      case 'text-align': {
+        const orders = ['left', 'center', 'right', 'justify'];
+        let idx = orders.indexOf(settings.textAlign);
+        settings.textAlign = orders[(idx + 1) % orders.length];
+        document.body.style.textAlign = settings.textAlign;
+        break;
+      }
+      case 'saturation':
+        settings.saturation = settings.saturation === 1 ? 0.7 : settings.saturation === 0.7 ? 0.9 : 1;
+        break;
+      default: return;
+    }
+    save();
+    applySettings();
+    showNotification(feature.replace('-', ' ') + ' updated');
+  }
+
+  /* ---------- Mark Buttons ---------- */
+  function getButtonActiveState(action) {
+    return !!settings[action.replace('-', '')];
+  }
+
+  function markActiveButtons() {
+    grid.querySelectorAll('button[data-action]').forEach(btn => {
+      const action = btn.dataset.action;
+      btn.classList.toggle('active', settings[action] === true);
+    });
+  }
+
+  /* ---------- Event Listeners ---------- */
+  icon.addEventListener('click', () => togglePanel());
+  closeBtn.addEventListener('click', () => togglePanel(false));
+  darkBtn.addEventListener('click', toggleDarkMode);
+
+  grid.querySelectorAll('button[data-action]').forEach(btn =>
+    btn.addEventListener('click', () => toggleFeature(btn.dataset.action))
+  );
+
+  resetBtn.addEventListener('click', () => {
+    settings = { ...defaults };
+    darkMode = false;
+    save();
+    saveDark();
+    applySettings();
+    applyDarkMode();
+    showNotification('Accessibility settings reset');
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key.toLowerCase() === 'u') togglePanel();
+    if (e.ctrlKey && e.key.toLowerCase() === 'd') toggleDarkMode();
+  });
+
+  /* ---------- Initialize ---------- */
+  applySettings();
+  applyDarkMode();
+})();
+
+// 🌙 Dark Mode Toggle
+const darkToggle = document.getElementById("dark-mode-toggle");
+darkToggle.addEventListener("click", () => {
+  document.documentElement.classList.toggle("dark-mode");
+  localStorage.setItem(
+    "dark-mode",
+    document.documentElement.classList.contains("dark-mode")
+  );
+});
+
+// 🧠 Remember user preference
+if (localStorage.getItem("dark-mode") === "true") {
+  document.documentElement.classList.add("dark-mode");
+}
+
+ </script>
+  
+</body>
+</html>

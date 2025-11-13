@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P-Tech Warranty Claim</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">
+      <img src="images/logo/logo.png" alt="P-Tech Warranty">
+    </div>
+
+    <div class="marquee-container">
+      <div class="marquee">
+        <span class="rainbow-text">✨ Beyond Repairs... ✨</span>
+        <span class="fixed-red"> | Trusted Warranty Solutions | </span>
+        <span class="fixed-green">Reliable</span>
+        <span class="fixed-yellow"> | Fast</span>
+        <span class="fixed-blue"> | Trusted</span>
+        <span class="fixed-pink"> | Affordable</span>
+      </div>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html">Home</a>
+    <a href="warranty.html">Warranty Plan</a>
+    <a href="claim.html">Claim</a>
+    <a href="partners.html">Shop Partners</a>
+    <a href="check.html">Warranty Checker</a>
+    <a href="admin.html" id="admin-link" style="display:none;">Admin</a>
+    <a href="services.html">Services</a>
+    <a href="phone-store.html">Phone Store</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="claim-header text-center py-4">
+  <h1>Submit Warranty Claim and Register Your Device</h1>
+  <p>We'll review your claim and get back to you in less than 24 hours.</p>
+</section>
+
+<section class="claim-form-section container">
+  <h2 class="text-center mb-4">Warranty Claim Form</h2>
+  <form class="claim-form" id="warrantyClaimForm">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="mb-3"><label for="name">Full Name*</label><input type="text" id="name" name="name" class="form-control" required></div>
+        <div class="mb-3"><label for="email">Email Address*</label><input type="email" id="email" name="email" class="form-control" required></div>
+        <div class="mb-3"><label for="phone">Phone Number*</label><input type="tel" id="phone" name="phone" class="form-control" required></div>
+        <div class="mb-3"><label for="model">Device Model*</label><input type="text" id="model" name="model" class="form-control" required></div>
+        <div class="mb-3"><label for="serial">Device Serial Number*</label><input type="text" id="serial" name="serial" class="form-control" required>
+          <small id="serialError" class="form-text text-danger" style="display: none;">Please enter a valid 15-digit IMEI or Serial Number (numbers only).</small>
+        </div>
+        <div class="mb-3"><label for="warrantyPlan">Select Warranty Plan*</label>
+          <select id="warrantyPlan" name="warrantyPlan" class="form-control" required>
+            <option value="">-- Select a Plan --</option>
+            <option value="Student Basic">Student Basic – KSh 500 / 6 months</option>
+            <option value="Student Premium">Student Premium – KSh 800 / 12 months</option>
+            <option value="Basic Plan">Basic Plan – KSh 600 / 6 months</option>
+            <option value="Premium Plan">Premium Plan – KSh 1,000 / 12 months</option>
+            <option value="Business Plan">Business Plan – KSh 2,500 / 12 months</option>
+          </select>
+        </div>
+        <small id="expiryPreview" class="form-text text-muted"></small>
+        <div class="form-check mb-3"><input type="checkbox" id="student" name="student" class="form-check-input"><label for="student" class="form-check-label">I am a student (for discounted rates)</label></div>
+        <div class="mb-3" id="studentIdGroup" style="display: none;"><label for="studentId">Student ID Number</label><input type="text" id="studentId" name="studentId" class="form-control"></div>
+      </div>
+      <div class="col-md-6">
+        <div class="mb-3"><label for="paymentAmount">Amount Paid (KES)*</label><input type="number" id="paymentAmount" name="paymentAmount" class="form-control" required></div>
+        <div class="mb-3"><label for="paymentDate">Payment Date*</label><input type="date" id="paymentDate" name="paymentDate" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary w-100">Submit Warranty Claim</button>
+        <p id="formStatus" class="text-center mt-3"></p>
+      </div>
+    </div>
+  </form>
+</section>
+
+<div class="submission-feedback text-center mt-3">
+  <div id="spinner" class="spinner" style="display: none;"></div>
+  <div id="successAnimation" class="success-checkmark" style="display: none;">
+    <div class="check-icon">
+      <span class="icon-line line-tip"></span>
+      <span class="icon-line line-long"></span>
+      <div class="icon-circle"></div>
+      <div class="icon-fix"></div>
+    </div>
+    <p class="mt-2">Claim submitted successfully!</p>
+  </div>
+</div>
+
+<!-- Important Notes Section -->
+<section class="claim-notes container my-5 px-3 py-4">
+  <div class="notes-wrapper fancy-notes p-4 rounded-4">
+    <h3 class="text-center mb-4 text-white">📌 Important Notes</h3>
+    <ul class="list-unstyled">
+      <li>✔️ Accurate Details: Provide correct and complete info for faster claim processing.</li>
+      <li>⏱ Review Time: Claims are reviewed within <u>24 business hours</u>.</li>
+      <li>🎓 Student Discounts: Only with a valid Student ID uploaded during registration.</li>
+      <li>📧 Confirmation Email: You'll get an email once your registration is complete.</li>
+      <li>📎 Keep Records: Save your reference number and confirmation email.</li>
+      <li>🛡️ Proof of Purchase: May be requested during warranty checks.</li>
+    </ul>
+  </div>
+</section>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp, Timestamp } 
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBFynS9-iYS7GxTeCzq-QPi9HRJr4qIRzY",
+    authDomain: "ptech-warranty-website.firebaseapp.com",
+    projectId: "ptech-warranty-website",
+    storageBucket: "ptech-warranty-website.firebasestorage.app",
+    messagingSenderId: "335295749830",
+    appId: "1:335295749830:web:2ba5d66219eb6f04d6c1c7",
+    measurementId: "G-NFKHFN19LZ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const analytics = getAnalytics(app);
+  emailjs.init("fbVNsTIoBvJGuvFnZ");
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("warrantyClaimForm");
+    const expiryPreview = document.getElementById("expiryPreview");
+    const serialField = document.getElementById("serial");
+    const serialError = document.getElementById("serialError");
+    const studentCheckbox = document.getElementById("student");
+    const studentIdGroup = document.getElementById("studentIdGroup");
+    const spinner = document.getElementById("spinner");
+    const successAnimation = document.getElementById("successAnimation");
+    const formStatus = document.getElementById("formStatus");
+    const amountInput = document.getElementById("paymentAmount");
+    const planSelect = document.getElementById("warrantyPlan");
+    const paymentDateInput = document.getElementById("paymentDate");
+
+    // === Warranty Plan Prices & Durations ===
+    const plans = {
+      "Student Basic": { price: 500, months: 6 },
+      "Student Premium": { price: 800, months: 12 },
+      "Basic Plan": { price: 600, months: 6 },
+      "Premium Plan": { price: 1000, months: 12 },
+      "Business Plan": { price: 2500, months: 12 }
+    };
+
+    // === Student toggle ===
+    studentCheckbox.addEventListener("change", () => {
+      studentIdGroup.style.display = studentCheckbox.checked ? "block" : "none";
+    });
+
+    // === Serial validation ===
+    function validateSerialNumber() {
+      const value = serialField.value.trim();
+      const valid = /^[0-9]{15}$/.test(value);
+      serialError.style.display = valid ? "none" : "block";
+      serialField.setCustomValidity(valid ? "" : "Invalid serial number");
+    }
+    serialField.addEventListener("input", validateSerialNumber);
+
+    // === Calculate expiry ===
+    function calculateExpiry(plan, paymentDateStr) {
+      const baseDate = new Date(paymentDateStr);
+      const months = plans[plan]?.months || 6;
+      baseDate.setMonth(baseDate.getMonth() + months);
+      return baseDate;
+    }
+
+    // === Auto-fill amount & expiry ===
+    function updatePlanDetails() {
+      const plan = planSelect.value;
+      const paymentDate = paymentDateInput.value;
+      expiryPreview.textContent = "";
+
+      if (plans[plan]) {
+        amountInput.value = plans[plan].price;
+      } else {
+        amountInput.value = "";
+      }
+
+      if (plan && paymentDate) {
+        const expiry = calculateExpiry(plan, paymentDate);
+        expiryPreview.textContent = `📅 Warranty will expire on ${expiry.toDateString()}`;
+      }
+    }
+
+    // Ensure both dropdowns trigger update
+    planSelect.addEventListener("change", updatePlanDetails);
+    paymentDateInput.addEventListener("change", updatePlanDetails);
+
+    // === Submit ===
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      validateSerialNumber();
+      if (!form.checkValidity()) return;
+
+      spinner.style.display = "block";
+      formStatus.textContent = "";
+      successAnimation.style.display = "none";
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const model = form.model.value.trim();
+      const serial = form.serial.value.trim();
+      const plan = planSelect.value;
+      const isStudent = studentCheckbox.checked;
+      const studentId = form.studentId.value.trim();
+      const paymentAmount = amountInput.value.trim();
+      const paymentDate = form.paymentDate.value.trim();
+      const expiryDate = calculateExpiry(plan, paymentDate);
+      const currentDate = new Date().toLocaleString();
+
+      try {
+        // Check if this user already has 3 registered devices
+        const q = query(collection(db, "warranty_claims"), where("email", "==", email));
+        const querySnapshot = await getDocs(q);
+
+        if (querySnapshot.size >= 3) {
+          spinner.style.display = "none";
+          formStatus.textContent = "⚠️ You have reached the maximum limit of 3 device registrations.";
+          formStatus.style.color = "red";
+          return;
+        }
+
+        const data = {
+          name,
+          email,
+          phone,
+          model,
+          serial,
+          plan,
+          isStudent,
+          studentId,
+          paymentAmount,
+          paymentDate,
+          expiryDate: Timestamp.fromDate(expiryDate),
+          isActive: expiryDate > new Date(),
+          status: "Pending",
+          formattedTimestamp: currentDate,
+          timestamp: serverTimestamp()
+        };
+
+        await addDoc(collection(db, "warranty_claims"), data);
+        await emailjs.send("service_ptech", "warranty_registration", data);
+
+        form.reset();
+        expiryPreview.textContent = "";
+        spinner.style.display = "none";
+        successAnimation.style.display = "block";
+        setTimeout(() => window.location.reload(), 4000);
+      } catch (err) {
+        spinner.style.display = "none";
+        formStatus.textContent = "❌ Failed to submit claim. Try again.";
+        formStatus.style.color = "red";
+        console.error(err);
+      }
+    });
+  });
+
+// Navbar toggle for mobile
+// Select elements
+const navbar = document.getElementById('navbar');
+const hamburger = document.querySelector('.hamburger');
+
+// Toggle menu on hamburger click
+hamburger.addEventListener('click', () => {
+  navbar.classList.toggle('active');      
+  hamburger.classList.toggle('active');    
+  document.body.classList.toggle('no-scroll'); 
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (event) => {
+  const isClickInsideNavbar = navbar.contains(event.target);
+  const isClickOnHamburger = hamburger.contains(event.target);
+
+  if (!isClickInsideNavbar && !isClickOnHamburger && navbar.classList.contains('active')) {
+    navbar.classList.remove('active');
+    hamburger.classList.remove('active');
+    document.body.classList.remove('no-scroll');
+  }
+});
+
+// Optional: close menu when clicking a link
+navbar.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (navbar.classList.contains('active')) {
+      navbar.classList.remove('active');
+      hamburger.classList.remove('active');
+      document.body.classList.remove('no-scroll');
+    }
+  });
+});
+</script>
+
+<script type="module" src="auth-navbar.js"></script>
+
+
+ <!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-container">
+  
+      <!-- Column 1 -->
+      <div class="footer-column">
+        <h3>P-Tech Warranty</h3>
+        <p>Professional smartphone repair and warranty services in Mukuyu, Murang'a. We provide reliable, affordable warranty plans for students and professionals.</p><br>
+        <p><i class="fas fa-map-marker-alt"></i> Mukuyu, Murang'a, Kenya</p>
+        <p><i class="fas fa-phone-alt"></i> +254 704 718140 / +254 787 971161</p>
+        <p><i class="fas fa-envelope"></i> peconne254@gmail.com</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="warranty.html">Warranty Plans</a></li>
+          <li><a href="claim.html">Submit Claim</a></li>
+          <li><a href="check.html">Check Warranty</a></li>
+          <li><a href="services.html">Our Services</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="reviews.html">Customer Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+  
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-socials">
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/254704718140" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p class="copyright-text">&copy; 2025 P-Tech Warranty. All Rights Reserved.</p>
+    </div>       
+  </footer>
+
+  <script src="https://www.google.com/recaptcha/api.js?render=6LfDSgMsAAAAANCAzy17rducs5Fx_dg3RPFZsoEC"></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+</body>
+</html>
